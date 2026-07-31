@@ -1,6 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from typing import List
+
+try:
+    from .models import Student, StudentCreate
+    from .database import create_student, list_students
+except ImportError:  # pragma: no cover - supports running as a script
+    from models import Student, StudentCreate
+    from database import create_student, list_students
 
 app = FastAPI()
 
@@ -13,30 +20,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Temporary storage (later we'll use a database)
-students = []
-
-# Student model
-class Student(BaseModel):
-    name: str
-    age: int
-    course: str
-
-
 @app.get("/")
 def home():
     return {"message": "Student Management API"}
 
 
-@app.get("/students")
+@app.get("/students", response_model=List[Student])
 def get_students():
-    return students
+    return list_students()
 
 
 @app.post("/students")
-def add_student(student: Student):
-    students.append(student)
+def add_student(student: StudentCreate):
+    created_student = create_student(student=student)
     return {
         "message": "Student Added Successfully",
-        "student": student
+        "student": created_student
     }

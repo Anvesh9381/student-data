@@ -1,0 +1,9 @@
+{
+    "name": "student-data-management",
+    "version": "1.0.0",
+    "private": true,
+    "scripts": {
+        "dev": "python -m http.server 3000 --bind 127.0.0.1 --directory frontend",
+        "backend": "python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000"
+    }
+}

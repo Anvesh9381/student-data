@@ -29,6 +29,28 @@
 
         <ul id="studentList"></ul>
 
+        <div class="chatbot-float" aria-label="Student assistant chatbot">
+            <button id="chatToggle" class="chatbot-toggle" type="button">💬 Ask AI</button>
+
+            <section id="chatPanel" class="chatbot-card" hidden>
+                <div class="chatbot-header">
+                    <h3>Study Buddy</h3>
+                    <span>Ask me anything</span>
+                </div>
+
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot">
+                        Hi! I can help with student records. Try asking: "add a student" or "show the list".
+                    </div>
+                </div>
+
+                <form id="chatForm" class="chat-form">
+                    <input type="text" id="chatInput" placeholder="Type your question..." autocomplete="off">
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+        </div>
+
     </div>
 
     <script src="script.js"></script>

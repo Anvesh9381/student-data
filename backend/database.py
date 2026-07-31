@@ -2,7 +2,10 @@ import os
 import sqlite3
 from typing import List, Optional
 
-from models import Student, StudentCreate
+try:
+    from .models import Student, StudentCreate
+except ImportError:  # pragma: no cover - supports running as a script
+    from models import Student, StudentCreate
 
 
 DEFAULT_DB_PATH = os.path.join(os.path.dirname(__file__), "students.db")

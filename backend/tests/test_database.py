@@ -1,6 +1,12 @@
 import os
+import sys
 import tempfile
 import unittest
+
+from contextlib import closing
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from database import create_student, get_connection, init_db, list_students
 from models import StudentCreate
@@ -29,11 +35,11 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(students[0].course, "Computer Science")
 
     def test_init_db_creates_students_table(self):
-        connection = get_connection(self.db_path)
-        cursor = connection.execute(
-            "SELECT name FROM sqlite_master WHERE type='table' AND name='students'"
-        )
-        self.assertIsNotNone(cursor.fetchone())
+        with closing(get_connection(self.db_path)) as connection:
+            cursor = connection.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name='students'"
+            )
+            self.assertIsNotNone(cursor.fetchone())
 
 
 if __name__ == "__main__":
